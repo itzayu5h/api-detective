@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+httpx
+pydantic
+openai
+python-dotenv
+slowapi
+aiofiles

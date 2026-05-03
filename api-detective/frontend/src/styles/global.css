@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --animate-fade-spin: fade-spin 1.2s linear infinite;
+  --animate-spin-slow: spin 5s linear infinite;
+  --font-heading: 'Outfit', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-secondary: var(--secondary);
+  --color-tertiary: var(--tertiary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius: var(--radius);
+}
+
+:root {
+  /* API Detective Light Theme */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  
+  --primary: #6366f1;
+  --primary-container: #e0e7ff;
+  --secondary: #8b5cf6;
+  --tertiary: #10b981;
+  
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  
+  --border: rgba(0, 0, 0, 0.08);
+  --ring: #6366f1;
+
+  --radius: 1rem;
+
+  /* Shiki / Code Tokens */
+  --simple-code-block-backgroundcolor: #ffffff;
+  --simple-code-block-bordercolor: rgba(0, 0, 0, 0.1);
+  --simple-code-block-codetextcolor: #1e293b;
+  --simple-code-block-linenumbercolor: #94a3b8;
+  --simple-code-block-filenamecolor: #6366f1;
+}
+
+.dark {
+  /* API Detective Premium Dark (Obsidian Navy) */
+  --background: #0b1326;
+  --foreground: #dae2fd;
+  
+  --primary: #c0c1ff;
+  --primary-container: #1e1b4b;
+  --secondary: #d0bcff;
+  --tertiary: #4edea3;
+  
+  --muted: #171f33;
+  --muted-foreground: #94a3b8;
+  
+  --border: rgba(255, 255, 255, 0.08);
+  
+  --simple-code-block-backgroundcolor: rgba(0, 0, 0, 0.3);
+  --simple-code-block-bordercolor: rgba(255, 255, 255, 0.05);
+  --simple-code-block-codetextcolor: #dae2fd;
+  --simple-code-block-linenumbercolor: #64748b;
+  --simple-code-block-filenamecolor: #c0c1ff;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Premium Glassmorphism */
+.glass {
+  background: color-mix(in srgb, var(--background), transparent 50%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+.dark .glass {
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.glass-premium {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+.dark .glass-premium {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Micro-Border Utility */
+.micro-border {
+  position: relative;
+}
+
+.micro-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.01) 100%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: destination-out;
+  pointer-events: none;
+}
+
+/* Gradient Text & Backgrounds */
+@keyframes text-shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #c0c1ff, #8b5cf6, #4edea3, #c0c1ff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-shine 4s linear infinite;
+}
+
+.bg-gradient-premium {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+.glow-primary {
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.25);
+}
+
+/* Aurora & Floating Blobs */
+@keyframes aurora {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(10px, 15px) scale(1.1); }
+  66% { transform: translate(-15px, 5px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.animate-aurora {
+  animation: aurora 15s linear infinite;
+}
+
+.blob {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+  filter: blur(80px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.blob-purple {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%);
+}
+
+/* Shiki Theme Adjustments */
+pre code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace !important;
+}
